@@ -20,7 +20,7 @@ Screenshot: ![Scenario Overview](screenshots/01-scenario.png)
 
 Phase 1: Manual Log Analysis (Command-Line)
 
-Before utilizing a SIEM, I performed a manual forensic analysis using Linux command-line tools (grep, awk, cut, sort, uniq) to parse the raw data and hunt for anomalies.
+Before utilizing a SIEM, I performed a manual forensic analysis using Linux command-line tools (grep, cut, sort, uniq) to parse the raw data and hunt for anomalies.
 
 1. Baseline Traffic Inspection
 
@@ -73,13 +73,17 @@ To see how widespread the infection was, I checked other internal hosts (10.0.0.
 
 Phase 2: Splunk SIEM Investigation
 
+NOTE: During query, I discovered that the logs used the term "BLOCK" rather than "DENY" or "DROP".
+
 After manually parsing the logs, I ingested them into Splunk to correlate the events, visualize the timeline, and confirm the attack path.
+
+· Screenshot: ![Splunk overview](screenshots/08-splunk-scan.png)
 
 1. Visualizing the Port Scan
 
 I used SPL (Splunk Processing Language) to aggregate the blocked firewall traffic and identify the top attacking IP.
 
-· Query: index=* "deny" OR "drop" | stats count by src_ip, dest_ip | sort -count
+· Query: index="network_logs"
 · Finding: Instantly visualized the port scan originating from 203.0.113.45.
 · Screenshot: ![Splunk Port Scan](screenshots/08-splunk-scan.png)
 
